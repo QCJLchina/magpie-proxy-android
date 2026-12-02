@@ -1,5 +1,7 @@
 # Magpie Proxy for Android 17
 
+**English** | [简体中文](README.zh-CN.md)
+
 Native Android client for the [Magpie](https://github.com/yetone/magpie) local AI reverse proxy.
 No WebView wrapper: every screen is implemented with Material 3 and drives Magpie's local HTTP API
 (`127.0.0.1:3430/api/...`) directly.
