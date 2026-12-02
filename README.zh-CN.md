@@ -60,6 +60,30 @@ keyPassword=...
 
 缺少该文件时，release 构建产物为未签名包。
 
+### 使用 GitHub Actions 打包
+
+推送到 `master` 会自动运行 `.github/workflows/android-build.yml`：
+
+1. 从 `v1.5.0` Release 下载 `libmagpie.so` 与 `libmagpie_bun.so`，并校验 SHA-256。
+2. 运行 `testDebugUnitTest` 单元测试。
+3. 自动构建 Debug APK；如果配置了签名密钥，同时构建已签名 Release APK。
+4. 产物在 **Actions → Android Build → Artifacts** 中下载。
+
+推送形如 `v1.6.0` 的 tag 时，还会额外创建 GitHub Release 并附带签名 APK。
+
+如需签名 Release，请在 **Settings → Secrets and variables → Actions** 添加以下仓库密钥：
+
+| Secret | 内容 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `.jks` 文件的 Base64：`base64 -w0 release.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | 密钥库密码 |
+| `ANDROID_KEY_ALIAS` | 密钥别名 |
+| `ANDROID_KEY_PASSWORD` | 密钥密码 |
+
+未配置这些密钥时，工作流仍会构建并上传 Debug APK。
+
+本地构建可先运行一次 `scripts/fetch-native-libs.ps1` 下载两个原生库。
+
 ## 原生二进制文件
 
 两个 arm64 原生库**不在 Git 历史中**：请从仓库的 **Releases** 页面下载，放入

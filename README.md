@@ -61,6 +61,31 @@ keyPassword=...
 
 Without that file the release build is produced unsigned.
 
+### Build with GitHub Actions
+
+Every push to `master` runs `.github/workflows/android-build.yml`:
+
+1. Downloads `libmagpie.so` / `libmagpie_bun.so` from the `v1.5.0` release and verifies their SHA-256.
+2. Runs `testDebugUnitTest`.
+3. Builds a debug APK (always) and a signed release APK (when signing secrets are configured).
+4. Publishes both as workflow artifacts under **Actions -> Android Build -> Artifacts**.
+
+Pushing a tag such as `v1.6.0` additionally creates a GitHub Release with the signed APK attached.
+
+To enable signed release builds, add these repository secrets under
+**Settings -> Secrets and variables -> Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | Base64 of your `.jks` file: `base64 -w0 release.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Key alias |
+| `ANDROID_KEY_PASSWORD` | Key password |
+
+Without those secrets the workflow still builds and uploads a debug APK.
+
+For local builds, run `scripts/fetch-native-libs.ps1` once to download the two native libraries.
+
 ## Native binaries
 
 The two arm64 binaries are **not** in the git history; download them from the repository's
