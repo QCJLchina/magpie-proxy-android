@@ -84,5 +84,8 @@ snapshot parsing, Magpie API parsing and the offline plugin store.
 
 ## License and upstream
 
-Magpie itself is a separate upstream project; see its repository for its license. This repository only
-contains the Android client wrapper and its UI.
+Magpie itself is a separate upstream project: <https://github.com/yetone/magpie>.
+See that repository for its license, release binaries and documentation.
+
+This repository only contains the Android client wrapper and its UI. It is not affiliated with or
+endorsed by the Magpie upstream project.
