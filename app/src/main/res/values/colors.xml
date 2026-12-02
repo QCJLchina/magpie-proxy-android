@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light Liquid Glass (Default / Day) -->
+    <color name="primary">#0284C7</color>
+    <color name="primary_dark">#0369A1</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#290284C7</color>
+    <color name="on_primary_container">#075985</color>
+    <color name="accent">#059669</color>
+
+    <color name="background">#EBF3FC</color>
+    <color name="surface">#C2FFFFFF</color>
+    <color name="surface_elevated">#B8E2EEF9</color>
+    <color name="surface_dialog">#F2F7FBFF</color>
+    <color name="surface_nav">#D9FFFFFF</color>
+    <color name="outline_subtle">#450F294A</color>
+    <color name="glass_tint_button">#99E1EDF9</color>
+
+    <color name="glass_card_start">#CCFFFFFF</color>
+    <color name="glass_card_center">#A8F6FAFF</color>
+    <color name="glass_card_end">#BDEBF4FF</color>
+    <color name="glass_card_stroke">#D9FFFFFF</color>
+    <color name="glass_specular_top">#8CFFFFFF</color>
+    <color name="glass_specular_mid">#1AFFFFFF</color>
+
+    <color name="glass_hero_start">#D9E6F4FF</color>
+    <color name="glass_hero_center">#C2FFFFFF</color>
+    <color name="glass_hero_end">#CCEAF7FF</color>
+    <color name="glass_hero_stroke">#EEFFFFFF</color>
+
+    <color name="glass_compact_start">#C4FFFFFF</color>
+    <color name="glass_compact_end">#B0EFF6FF</color>
+    <color name="glass_compact_stroke">#CCFFFFFF</color>
+
+    <color name="glass_dock_start">#DCFFFFFF</color>
+    <color name="glass_dock_end">#E8EEF7FF</color>
+    <color name="glass_dock_stroke">#E6FFFFFF</color>
+
+    <color name="glass_topbar_start">#D8FFFFFF</color>
+    <color name="glass_topbar_end">#E4F1F8FF</color>
+    <color name="glass_topbar_stroke">#E6FFFFFF</color>
+
+    <color name="glass_pill_fill">#A8FFFFFF</color>
+    <color name="glass_pill_stroke">#D9FFFFFF</color>
+    <color name="glass_icon_fill">#B3FFFFFF</color>
+    <color name="glass_inset_fill">#99E5F0FB</color>
+    <color name="glass_inset_stroke">#B8FFFFFF</color>
+
+    <color name="text_primary">#0B172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+
+    <color name="status_green">#059669</color>
+    <color name="status_green_bg">#24059669</color>
+    <color name="status_amber">#D97706</color>
+    <color name="status_amber_bg">#24D97706</color>
+    <color name="status_red">#E11D48</color>
+    <color name="status_red_bg">#24E11D48</color>
+    <color name="status_blue_bg">#240284C7</color>
+</resources>

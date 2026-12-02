@@ -1,0 +1,6 @@
+Param()
+$strings = '<?xml version="1.0" encoding="utf-8"?><resources><string name="app_name">Magpie 反代网关</string><string name="notification_channel_name">网关服务通道</string><string name="notification_channel_desc">保持 Magpie AI 反代服务在后台稳定运行</string><string name="service_running_title">Magpie 网关运行中</string><string name="service_running_desc">本地端点 127.0.0.1:3425</string><string name="action_stop">停止服务</string><string name="action_open">打开控制台</string></resources>'
+$themes = '<?xml version="1.0" encoding="utf-8"?><resources><style name="Theme.MagpieProxy" parent="Theme.MaterialComponents.DayNight.NoActionBar"><item name="colorPrimary">@color/primary</item><item name="colorPrimaryDark">@color/primary_dark</item><item name="colorAccent">@color/accent</item><item name="android:windowBackground">@color/background</item><item name="android:statusBarColor">@color/background</item><item name="android:navigationBarColor">@color/background</item></style></resources>'
+[System.IO.File]::WriteAllText('D:\task\android-proxy\app\src\main\res\values\strings.xml', $strings, [System.Text.Encoding]::UTF8)
+[System.IO.File]::WriteAllText('D:\task\android-proxy\app\src\main\res\values\themes.xml', $themes, [System.Text.Encoding]::UTF8)
+Write-Output "Cleaned strings.xml and themes.xml"

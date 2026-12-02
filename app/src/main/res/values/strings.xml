@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Magpie Proxy</string>
+    <string name="notification_channel_name">Magpie Daemon Channel</string>
+    <string name="notification_channel_desc">Keeps Magpie Proxy Daemon active in background</string>
+    <string name="service_running_title">Magpie Proxy is Running</string>
+    <string name="service_running_desc">Endpoint: 127.0.0.1:3425</string>
+    <string name="action_stop">停止服务</string>
+    <string name="action_open">Open</string>
+    <string name="nav_dashboard">总览</string>
+    <string name="nav_models">模型</string>
+    <string name="nav_keys">密钥</string>
+    <string name="nav_monitor">监控</string>
+    <string name="nav_settings">设置</string>
+</resources>

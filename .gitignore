@@ -1,0 +1,47 @@
+# Build outputs
+/build/
+/app/build/
+/.gradle/
+/.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local / machine specific configuration
+local.properties
+.idea/
+*.iml
+.ds_store
+Thumbs.db
+
+# Release signing material - MUST NEVER be committed
+release-signing.properties
+*.jks
+*.keystore
+
+# Credentials, migrated configs and runtime dumps
+/build/config-export-final.tar
+/build/magpie-config-portable.*
+/build/providers-*.json
+/build/release-import-staging*
+/build/android-providers-verify.json
+*.magpie
+config-backup*.tar
+providers.json
+plugin-auth.json
+logins.json
+
+# Bundled runtime download cache (the extracted jniLibs copy is committed via LFS)
+/build/bun-*.zip
+
+# Native binaries are distributed as Release assets, not in the git history
+/app/src/main/jniLibs/arm64-v8a/*.so
+
+# Scratch screenshots produced while debugging
+/*.png
+/screen*.png
+/release/**/*.apk
+/release/**/*.sha256

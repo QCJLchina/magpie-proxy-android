@@ -1,0 +1,149 @@
+/*
+ * The embedded Magpie console follows the Android shell's visual language.
+ * Magpie exposes its palette as CSS variables, so this file maps those
+ * variables onto the same navy/blue system used by index.html.
+ */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0b0f19;
+  --card: #151d2f;
+  --card-2: #111827;
+  --pill: #1c273e;
+  --pill-hover: #24324d;
+  --seg-track: #111827;
+  --seg-thumb: #24324d;
+  --seg-edge: inset 0 0 0 1px #2b3d60, 0 1px 2px rgba(0, 0, 0, .35);
+  --ctl-fg: #cbd5e1;
+  --line: #23314f;
+  --line-2: #1b2740;
+  --fg: #f3f4f6;
+  --fg-2: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --accent: #3b82f6;
+  --accent-soft: #172a4a;
+  --accent-fg: #ffffff;
+  --sel: #1e3a5f;
+  --green: #10b981;
+  --green-soft: #122f28;
+  --red: #ef4444;
+  --red-soft: #3b1b22;
+  --amber: #f59e0b;
+  --amber-soft: #3a2d16;
+  --drift: #f87171;
+  --drift-soft: #3b1b22;
+  --pop-bg: rgba(15, 23, 42, .97);
+  --shadow: 0 22px 60px rgba(0, 0, 0, .55), 0 3px 12px rgba(0, 0, 0, .32), 0 0 0 1px rgba(148, 163, 184, .08);
+  --font: "HarmonyOS Sans SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --code: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --logo-invert: 0;
+  --tk-s: #6ee7b7;
+  --tk-k: #c4b5fd;
+  --tk-f: #93c5fd;
+  --tk-n: #fbbf24;
+  --tk-v: #67e8f9;
+  --tk-o: #f0abfc;
+  --tk-c: #94a3b8;
+  --c1: #60a5fa;
+  --c2: #38bdf8;
+  --c3: #34d399;
+  --c4: #fbbf24;
+  --c5: #f472b6;
+  --c6: #a78bfa;
+  --c7: #94a3b8;
+}
+
+html,
+body {
+  background: #0b0f19 !important;
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% -12%, rgba(59, 130, 246, .10), transparent 34%),
+    radial-gradient(circle at 92% 8%, rgba(56, 189, 248, .05), transparent 26%) !important;
+  background-attachment: fixed !important;
+}
+
+.top {
+  background: rgba(15, 23, 42, .94) !important;
+  border-bottom: 1px solid var(--line) !important;
+  backdrop-filter: blur(16px);
+}
+
+.sidebar,
+.side-scroll,
+.side-foot {
+  background: #0f172a !important;
+  border-color: var(--line) !important;
+}
+
+.view,
+.list {
+  background: transparent !important;
+}
+
+.card,
+.chart,
+.stats,
+.led-strip,
+.provider,
+.plugin-card {
+  border-color: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+input,
+textarea,
+select {
+  background-color: var(--card-2) !important;
+  color: var(--fg) !important;
+  border-color: var(--line) !important;
+  border-radius: 10px !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .16) !important;
+}
+
+button,
+.icon,
+.row {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(59, 130, 246, .35);
+  color: #fff;
+}
+
+* {
+  scrollbar-color: #334a72 #0b0f19;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334a72;
+  border-radius: 999px;
+}
