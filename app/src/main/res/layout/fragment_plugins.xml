@@ -46,16 +46,16 @@
                             android:layout_marginTop="2dp"
                             android:text="国内镜像加速（npm / 插件列表）"
                             android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
+                            android:textSize="14sp" />
                     </LinearLayout>
 
-                    <com.google.android.material.materialswitch.MaterialSwitch
+                    <com.google.android.material.materialswitch.MaterialSwitch android:minHeight="48dp"
                         android:id="@+id/switchPluginMirror"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <LinearLayout
+                <com.magpie.proxy.ui.ActionRow
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -64,14 +64,17 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnInstallPluginSpec"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="8dp"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:text="安装包名 / Git"
                         android:textColor="@color/on_primary"
-                        android:textSize="12sp"
+                        android:textSize="14sp"
                         android:textStyle="bold"
                         app:backgroundTint="@color/primary"
                         app:cornerRadius="20dp" />
@@ -80,18 +83,21 @@
                         android:id="@+id/btnUpdateAllPlugins"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="40dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="8dp"
                         android:layout_weight="1"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:text="全部更新"
                         android:textColor="@color/text_primary"
-                        android:textSize="12sp"
+                        android:textSize="14sp"
                         app:backgroundTint="@color/glass_tint_button"
                         app:cornerRadius="20dp"
                         app:strokeColor="@color/outline_subtle"
                         app:strokeWidth="1dp" />
-                </LinearLayout>
+                </com.magpie.proxy.ui.ActionRow>
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButtonToggleGroup
@@ -107,28 +113,37 @@
                 android:id="@+id/btnSubInstalled"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:paddingHorizontal="8dp"
                 android:layout_weight="1"
-                android:text="已装插件"
-                android:textSize="12sp" />
+                android:text="已装"
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubMarket"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:paddingHorizontal="8dp"
                 android:layout_weight="1"
-                android:text="插件市场"
-                android:textSize="12sp" />
+                android:text="市场"
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSubBuiltins"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:paddingHorizontal="8dp"
                 android:layout_weight="1"
-                android:text="内置模块"
-                android:textSize="12sp" />
+                android:text="内置"
+                android:textSize="14sp" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <LinearLayout
@@ -159,19 +174,20 @@
                     android:imeOptions="actionSearch"
                     android:inputType="text"
                     android:maxLines="1"
-                    android:textSize="13sp" />
+                    android:textSize="14sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSearchPlugins"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:minWidth="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
                 android:paddingHorizontal="14dp"
                 android:text="搜索"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 app:backgroundTint="@color/surface_elevated"
                 app:cornerRadius="12dp" />
         </LinearLayout>
@@ -209,7 +225,7 @@
             android:padding="24dp"
             android:text="暂无插件"
             android:textColor="@color/text_muted"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

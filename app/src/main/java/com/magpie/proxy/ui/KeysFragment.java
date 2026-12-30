@@ -138,7 +138,7 @@ public class KeysFragment extends Fragment implements AppHost.Refreshable {
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("新建访问密钥")
-                .setView(wrapper)
+                .setView(DialogContent.scroll(wrapper))
                 .setPositiveButton("创建", (dialog, which) -> {
                     String name = input.getText() == null ? "" : input.getText().toString().trim();
                     if (name.isEmpty()) {
@@ -181,7 +181,7 @@ public class KeysFragment extends Fragment implements AppHost.Refreshable {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("重命名密钥")
-                .setView(wrapper)
+                .setView(DialogContent.scroll(wrapper))
                 .setPositiveButton("保存", (d, w) -> {
                     String name = input.getText() == null ? "" : input.getText().toString().trim();
                     if (name.isEmpty()) {
@@ -213,7 +213,7 @@ public class KeysFragment extends Fragment implements AppHost.Refreshable {
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("设置用量限额 · " + item.name)
                 .setMessage("按自然月统计 Token，超出后该密钥的请求会被拒绝。")
-                .setView(wrapper)
+                .setView(DialogContent.scroll(wrapper))
                 .setPositiveButton("保存", (d, w) -> {
                     String text = input.getText() == null ? "" : input.getText().toString().trim();
                     long tokens;

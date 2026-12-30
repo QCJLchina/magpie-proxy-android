@@ -57,7 +57,6 @@ public class MainActivity extends AppCompatActivity
     private View rootContainer;
     private View topAppBar;
     private View bottomDockContainer;
-    private View fragmentContainer;
     private TextView topBarTitle;
     private TextView topBarSubtitle;
     private TextView topStatusChip;
@@ -100,7 +99,6 @@ public class MainActivity extends AppCompatActivity
         rootContainer = findViewById(R.id.rootContainer);
         topAppBar = findViewById(R.id.topAppBar);
         bottomDockContainer = findViewById(R.id.bottomDockContainer);
-        fragmentContainer = findViewById(R.id.fragmentContainer);
         topBarTitle = findViewById(R.id.topBarTitle);
         topBarSubtitle = findViewById(R.id.topBarSubtitle);
         topStatusChip = findViewById(R.id.topStatusChip);
@@ -138,42 +136,62 @@ public class MainActivity extends AppCompatActivity
         getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
     }
 
+    private Insets safeArea = Insets.NONE;
+    private boolean keyboardOpen;
+
     private void applySystemBarInsets() {
-        final int dp10 = Math.round(10 * getResources().getDisplayMetrics().density);
-        final int dp14 = Math.round(14 * getResources().getDisplayMetrics().density);
-        final int topClearance = Math.round(74 * getResources().getDisplayMetrics().density);
-        final int bottomClearance = Math.round(92 * getResources().getDisplayMetrics().density);
-
+        View shell = findViewById(R.id.contentShell);
+        // Only the shell applies insets. The backdrop remains edge to edge.
+        ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, i) -> i);
         ViewCompat.setOnApplyWindowInsetsListener(rootContainer, (view, insets) -> {
-            Insets cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            int leftInset = Math.max(cutout.left, bars.left);
-            int topInset = Math.max(cutout.top, bars.top);
-            int rightInset = Math.max(cutout.right, bars.right);
-            int bottomInset = Math.max(cutout.bottom, bars.bottom);
-
-            android.widget.FrameLayout.LayoutParams topLp =
-                    (android.widget.FrameLayout.LayoutParams) topAppBar.getLayoutParams();
-            topLp.leftMargin = dp14 + leftInset;
-            topLp.topMargin = dp10 + topInset;
-            topLp.rightMargin = dp14 + rightInset;
-            topAppBar.setLayoutParams(topLp);
-
-            android.widget.FrameLayout.LayoutParams dockLp =
-                    (android.widget.FrameLayout.LayoutParams) bottomDockContainer.getLayoutParams();
-            dockLp.leftMargin = dp14 + leftInset;
-            dockLp.rightMargin = dp14 + rightInset;
-            dockLp.bottomMargin = dp10 + bottomInset;
-            bottomDockContainer.setLayoutParams(dockLp);
-
-            fragmentContainer.setPadding(
-                    leftInset,
-                    topInset + topClearance,
-                    rightInset,
-                    bottomInset + bottomClearance);
+            safeArea = insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout()
+                    | WindowInsetsCompat.Type.mandatorySystemGestures());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            safeArea = Insets.max(safeArea, ime);
+            keyboardOpen = insets.isVisible(WindowInsetsCompat.Type.ime()) && ime.bottom > 0;
+            updateWindowLayout(shell);
             return insets;
         });
+        // Rotation and split-screen resizing can change bounds without changing insets.
+        rootContainer.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                updateWindowLayout(shell));
         ViewCompat.requestApplyInsets(rootContainer);
+    }
+
+    private void updateWindowLayout(View shell) {
+        if (rootContainer.getWidth() == 0) return;
+        float density = getResources().getDisplayMetrics().density;
+        WindowLayout layout = new WindowLayout(rootContainer.getWidth(), rootContainer.getHeight(),
+                density, getResources().getConfiguration().fontScale,
+                safeArea.left, safeArea.top, safeArea.right, safeArea.bottom);
+        shell.setPadding(layout.left, layout.top, layout.right, layout.bottom);
+        topAppBar.setVisibility(keyboardOpen ? View.GONE : View.VISIBLE);
+        bottomDockContainer.setVisibility(keyboardOpen ? View.GONE : View.VISIBLE);
+        topBarSubtitle.setVisibility(layout.subtitle ? View.VISIBLE : View.GONE);
+        int lines = layout.shortWindow ? 1 : 2;
+        if (topBarTitle.getMaxLines() != lines) topBarTitle.setMaxLines(lines);
+        int side = Math.round((layout.compact ? 4 : 14) * density);
+        int gap = Math.round((layout.compact ? 4 : 10) * density);
+        setBarMargins(topAppBar, side, gap, 0);
+        setBarMargins(bottomDockContainer, side, 0, gap);
+        bottomNav.setLabelVisibilityMode(layout.labels
+                ? BottomNavigationView.LABEL_VISIBILITY_LABELED
+                : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
+        int minHeight = Math.round((layout.labels ? 72 : 52) * density);
+        if (bottomNav.getMinimumHeight() != minHeight) bottomNav.setMinimumHeight(minHeight);
+    }
+
+    private static void setBarMargins(View bar, int side, int top, int bottom) {
+        android.view.ViewGroup.MarginLayoutParams lp =
+                (android.view.ViewGroup.MarginLayoutParams) bar.getLayoutParams();
+        if (lp.getMarginStart() == side && lp.getMarginEnd() == side
+                && lp.topMargin == top && lp.bottomMargin == bottom) return;
+        lp.setMarginStart(side);
+        lp.setMarginEnd(side);
+        lp.topMargin = top;
+        lp.bottomMargin = bottom;
+        bar.setLayoutParams(lp);
     }
 
     private void initNavigation() {

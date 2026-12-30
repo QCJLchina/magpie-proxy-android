@@ -551,7 +551,7 @@ public class PluginsFragment extends Fragment implements AppHost.Refreshable {
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("安装 Magpie 插件")
-                .setView(box)
+                .setView(DialogContent.scroll(box))
                 .setPositiveButton("安装", (d, w) -> {
                     String spec = input.getText() == null ? "" : input.getText().toString().trim();
                     if (!spec.isEmpty()) installPluginSpec(spec);
@@ -669,7 +669,7 @@ public class PluginsFragment extends Fragment implements AppHost.Refreshable {
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(sub.name)
                 .setMessage(prompt.message.isEmpty() ? ("请输入 " + prompt.key) : prompt.message)
-                .setView(box)
+                .setView(DialogContent.scroll(box))
                 .setPositiveButton("下一步", (d, w) -> {
                     String val = input.getText() == null ? "" : input.getText().toString().trim();
                     runSignInPromptStep(sub, method, inputs, prompt.key, val);
@@ -713,7 +713,7 @@ public class PluginsFragment extends Fragment implements AppHost.Refreshable {
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(sub.name + " · " + method.label)
-                .setView(box)
+                .setView(DialogContent.scroll(box))
                 .setPositiveButton("确认登录", (d, w) -> {
                     String key = input.getText() == null ? "" : input.getText().toString().trim();
                     if (key.isEmpty()) {

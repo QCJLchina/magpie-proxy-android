@@ -236,7 +236,7 @@ public class DashboardFragment extends Fragment implements AppHost.Refreshable {
             TextView empty = new TextView(requireContext());
             empty.setText("暂无请求记录。将客户端指向 http://127.0.0.1:3425/v1 即可在此看到实时转发。");
             empty.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_muted));
-            empty.setTextSize(13f);
+            empty.setTextSize(14f);
             empty.setPadding(4, 12, 4, 12);
             recentCallsContainer.addView(empty);
             return;

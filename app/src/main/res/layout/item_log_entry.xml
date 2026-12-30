@@ -11,5 +11,5 @@
         android:layout_height="wrap_content"
         android:fontFamily="monospace"
         android:textColor="@color/text_secondary"
-        android:textSize="11sp" />
+        android:textSize="14sp" />
 </LinearLayout>

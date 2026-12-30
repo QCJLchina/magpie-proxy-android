@@ -24,28 +24,37 @@
                 android:id="@+id/btnPeriodToday"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:paddingHorizontal="8dp"
                 android:layout_weight="1"
                 android:text="今日"
-                android:textSize="13sp" />
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPeriod7d"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:paddingHorizontal="8dp"
                 android:layout_weight="1"
-                android:text="近 7 天"
-                android:textSize="13sp" />
+                android:text="7 天"
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPeriod30d"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:paddingHorizontal="8dp"
                 android:layout_weight="1"
-                android:text="近 30 天"
-                android:textSize="13sp" />
+                android:text="30 天"
+                android:textSize="14sp" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <LinearLayout
@@ -72,7 +81,7 @@
                     android:layout_marginTop="6dp"
                     android:text="输入 0 · 输出 0 · 缓存命中 0 · 失败 0"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="14sp" />
 
                 <LinearLayout
                     android:id="@+id/usageModelsContainer"
@@ -103,30 +112,36 @@
                     android:id="@+id/btnFeedCalls"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:minWidth="48dp"
+                    android:paddingHorizontal="8dp"
                     android:layout_weight="1"
-                    android:text="最近请求"
-                    android:textSize="13sp" />
+                    android:text="请求"
+                    android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFeedLogs"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:minWidth="48dp"
+                    android:paddingHorizontal="8dp"
                     android:layout_weight="1"
-                    android:text="核心日志"
-                    android:textSize="13sp" />
+                    android:text="日志"
+                    android:textSize="14sp" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <TextView
-                android:id="@+id/tvClearLogs"
+                android:id="@+id/tvClearLogs" android:gravity="center" android:minWidth="48dp" android:minHeight="48dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:padding="6dp"
                 android:text="清空"
                 android:textColor="@color/primary"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -144,7 +159,7 @@
             android:padding="24dp"
             android:text="暂无记录"
             android:textColor="@color/text_muted"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

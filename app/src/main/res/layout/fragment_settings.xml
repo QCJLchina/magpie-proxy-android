@@ -34,7 +34,7 @@
                 android:layout_marginTop="4dp"
                 android:text="默认跟随 Android 系统暗色模式自动切换，也可手动锁定浅色或深色玻璃。"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/themeModeToggleGroup"
@@ -49,28 +49,37 @@
                     android:id="@+id/btnThemeSystem"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:minWidth="48dp"
+                    android:paddingHorizontal="8dp"
                     android:layout_weight="1"
-                    android:text="跟随系统"
-                    android:textSize="12sp" />
+                    android:text="系统"
+                    android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnThemeLight"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:minWidth="48dp"
+                    android:paddingHorizontal="8dp"
                     android:layout_weight="1"
-                    android:text="浅色玻璃"
-                    android:textSize="12sp" />
+                    android:text="浅色"
+                    android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnThemeDark"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:minWidth="48dp"
+                    android:paddingHorizontal="8dp"
                     android:layout_weight="1"
-                    android:text="深色玻璃"
-                    android:textSize="12sp" />
+                    android:text="深色"
+                    android:textSize="14sp" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
         </LinearLayout>
 
@@ -95,7 +104,7 @@
                     android:layout_marginTop="4dp"
                     android:text="支持导入电脑端便携配置 (.zip) 或 AES-GCM 加密备份 (.magpie)，导入后自动重启网关。"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="14sp" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
@@ -119,7 +128,7 @@
                         android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <LinearLayout
+                <com.magpie.proxy.ui.ActionRow
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -129,7 +138,10 @@
                         android:id="@+id/btnExportConfig"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="8dp"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
                         android:text="导出加密配置"
@@ -142,14 +154,17 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnImportConfig"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="8dp"
                         android:layout_weight="1"
                         android:text="导入配置文件"
                         android:textColor="@color/on_primary"
                         android:textStyle="bold"
                         app:backgroundTint="@color/primary"
                         app:cornerRadius="22dp" />
-                </LinearLayout>
+                </com.magpie.proxy.ui.ActionRow>
 
                 <TextView
                     android:id="@+id/tvMigrationStatus"
@@ -158,7 +173,7 @@
                     android:layout_marginTop="8dp"
                     android:text="导出文件保存在 Download/Magpie/ 目录"
                     android:textColor="@color/text_muted"
-                    android:textSize="12sp" />
+                    android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -185,13 +200,16 @@
                     android:lineSpacingExtra="4dp"
                     android:text="本地网关端口：3425\n管理 API 端口：3430\nVPN/DNS 转发层：已启用 (LocalForwardProxy)"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBatteryOptimize"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:minWidth="48dp"
+                    android:paddingHorizontal="8dp"
                     android:layout_marginTop="12dp"
                     android:text="申请忽略电池优化（后台更稳）"
                     app:cornerRadius="22dp" />
@@ -220,7 +238,7 @@
                     android:layout_marginTop="6dp"
                     android:text="纯原生 Android Material 3 客户端 · 无 WebView 套皮"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

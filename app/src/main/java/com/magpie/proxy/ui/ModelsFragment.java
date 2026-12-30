@@ -255,7 +255,7 @@ public class ModelsFragment extends Fragment implements AppHost.Refreshable {
                     : String.join(" · ", group.providers);
             sub.setText(group.id + "  |  " + providersText);
             sub.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary));
-            sub.setTextSize(12f);
+            sub.setTextSize(14f);
             sub.setPadding(0, dp(3), 0, 0);
 
             card.addView(title);

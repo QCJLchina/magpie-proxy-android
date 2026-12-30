@@ -31,6 +31,21 @@ foreach ($check in $checks) {
     }
 }
 
+$touchTargets = 0
+$android = 'http://schemas.android.com/apk/res/android'
+foreach ($layout in Get-ChildItem (Join-Path $root 'app/src/main/res/layout') -Filter '*.xml') {
+    [xml]$doc = Get-Content -LiteralPath $layout.FullName -Raw -Encoding UTF8
+    foreach ($button in $doc.SelectNodes('//com.google.android.material.button.MaterialButton')) {
+        $touchTargets++
+        if ($button.GetAttribute('layout_height', $android) -ne 'wrap_content' -or
+            $button.GetAttribute('minHeight', $android) -notmatch '^(4[89]|[5-9][0-9]|[1-9][0-9]{2,})dp$') {
+            $failed += $layout.Name + ' ' + $button.GetAttribute('id', $android)
+        }
+    }
+}
+if (!$touchTargets) { throw 'No Material buttons found' }
+Write-Output "Checked $touchTargets flexible button heights"
+
 if ($failed.Count -gt 0) {
     Write-Error ("UI contract failed: " + ($failed -join ', '))
 }

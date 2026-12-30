@@ -174,7 +174,7 @@ public class MonitorFragment extends Fragment implements AppHost.Refreshable {
             label.setText(bucket.id + "  (" + bucket.calls + " 次 · "
                     + MagpieModels.formatTokens(bucket.tokens) + ")");
             label.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary));
-            label.setTextSize(12f);
+            label.setTextSize(14f);
             label.setPadding(0, dp6, 0, dp6 / 2);
             usageModelsContainer.addView(label);
 

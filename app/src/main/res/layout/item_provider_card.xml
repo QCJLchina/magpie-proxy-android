@@ -24,8 +24,6 @@
                     android:id="@+id/tvProviderName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -35,13 +33,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <com.google.android.material.materialswitch.MaterialSwitch android:minHeight="48dp"
                 android:id="@+id/switchProvider"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
@@ -53,9 +49,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            android:textSize="14sp" />
 
-        <LinearLayout
+        <com.magpie.proxy.ui.ActionRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
@@ -65,7 +61,9 @@
                 android:id="@+id/btnProviderModels"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:insetTop="0dp"
@@ -73,7 +71,7 @@
                 android:paddingHorizontal="6dp"
                 android:text="查看模型"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 app:backgroundTint="@color/glass_tint_button"
                 app:cornerRadius="18dp" />
 
@@ -81,27 +79,31 @@
                 android:id="@+id/btnProviderTest"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:paddingHorizontal="6dp"
                 android:text="连通测试"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 app:cornerRadius="18dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnProviderRefresh"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
                 android:layout_weight="1"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:paddingHorizontal="6dp"
                 android:text="拉取模型"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 app:cornerRadius="18dp" />
-        </LinearLayout>
+        </com.magpie.proxy.ui.ActionRow>
 </LinearLayout>
