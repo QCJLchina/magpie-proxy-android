@@ -109,6 +109,8 @@ snapshot parsing, Magpie API parsing and the offline plugin store.
 
 ## License and upstream
 
+Original Android client code and UI are licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Third-party components retain their own licenses.
+
 Magpie itself is a separate upstream project: <https://github.com/yetone/magpie>.
 See that repository for its license, release binaries and documentation.
 

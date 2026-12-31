@@ -106,6 +106,8 @@ Android 10 及以上禁止从应用可写目录执行二进制文件，因此 Bu
 
 ## 许可证与上游
 
+本项目原创的 Android 客户端代码和界面采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 许可证。第三方组件沿用各自的许可证。
+
 Magpie 本身是独立的上游项目：<https://github.com/yetone/magpie>。
 许可证、发布二进制与文档请见该仓库。
 
